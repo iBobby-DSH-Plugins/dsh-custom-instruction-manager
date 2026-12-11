@@ -196,11 +196,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iBobbyTS/dsh-custom-instruction-manager.git"
+    "url": "git+https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager.git"
   },
   "bugs": {
-    "url": "https://github.com/iBobbyTS/dsh-custom-instruction-manager/issues"
+    "url": "https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/issues"
   },
-  "homepage": "https://github.com/iBobbyTS/dsh-custom-instruction-manager",
+  "homepage": "https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager",
   "packageManager": "pnpm@10.28.2"
 }

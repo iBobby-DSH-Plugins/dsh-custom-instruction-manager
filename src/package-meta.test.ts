@@ -51,7 +51,7 @@ describe('plugin display metadata', () => {
 
   it('points the About page at the declared repository', () => {
     const declared = pkg.repository?.url?.replace(/^git\+/u, '').replace(/\.git$/u, '')
-    expect(declared).toBe('https://github.com/iBobbyTS/dsh-custom-instruction-manager')
+    expect(declared).toBe('https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager')
     expect(read('src/client/panel/AboutView.tsx')).toContain(declared)
   })
 })

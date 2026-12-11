@@ -9,7 +9,7 @@ import { tt } from '../helpers.ts'
 import css from './panel.module.css'
 
 /** 本插件的仓库地址（package.json 的 repository/homepage）。 */
-const REPO_URL = 'https://github.com/iBobbyTS/dsh-custom-instruction-manager'
+const REPO_URL = 'https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager'
 
 export interface AboutViewProps {
   /** 插件版本；目录还没读到时为 null。 */

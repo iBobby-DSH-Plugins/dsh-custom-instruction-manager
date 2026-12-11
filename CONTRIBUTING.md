@@ -7,7 +7,7 @@ Thanks for considering a contribution to **dsh-skill-hub**. This project is a
   dsh SDKs, and
 - the **browser half** (`src/client/`) renders inside the web GUI through official slots.
 
-Development boundaries are owned by [AGENTS.md](https://github.com/iBobbyTS/dsh-custom-instruction-manager/blob/main/AGENTS.md).
+Development boundaries are owned by [AGENTS.md](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/AGENTS.md).
 
 ## Layout
 
@@ -56,7 +56,7 @@ Choose validation for the affected surface:
 ## Code style
 
 - TypeScript, strict mode. ESM (`"type": "module"`).
-- Host route trust comes from dsh's `/api` fence; see the boundary in [AGENTS.md](https://github.com/iBobbyTS/dsh-custom-instruction-manager/blob/main/AGENTS.md).
+- Host route trust comes from dsh's `/api` fence; see the boundary in [AGENTS.md](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/AGENTS.md).
 - The browser half uses CSS Modules; keep the settings-card chrome family-bucket-compatible.
 - Comments explain *why* (routing decisions, dsh host behaviors) more than *what*.
 

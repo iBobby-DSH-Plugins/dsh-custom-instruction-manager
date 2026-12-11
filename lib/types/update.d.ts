@@ -8,7 +8,7 @@
  */
 import type { UpdateCheckResponse } from './protocol.ts';
 /** Repository checked for releases. Keep in sync with package.json. */
-export declare const UPDATE_REPO = "iBobbyTS/dsh-custom-instruction-manager";
+export declare const UPDATE_REPO = "iBobby-DSH-Plugins/dsh-custom-instruction-manager";
 export declare const CURRENT_VERSION: string;
 /** Normalize a release tag (`v1.2.3` → `1.2.3`) and parse it numerically. */
 export declare function parseVersion(tag: string): [number, number, number] | null;

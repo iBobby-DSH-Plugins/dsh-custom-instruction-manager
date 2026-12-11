@@ -49,17 +49,17 @@ describe('checkLatestRelease', () => {
       return new Response('', { status: 404 })
     }
     const result = await checkLatestRelease(undefined, fetchImpl as typeof fetch)
-    expect(urls).toEqual(['https://api.github.com/repos/iBobbyTS/dsh-custom-instruction-manager/releases/latest'])
+    expect(urls).toEqual(['https://api.github.com/repos/iBobby-DSH-Plugins/dsh-custom-instruction-manager/releases/latest'])
     expect(result).toMatchObject({ ok: true, latestVersion: null, updateAvailable: false, error: 'no release published yet' })
   })
 
   it('reports an available update for a newer release', async () => {
-    const fetchImpl = async () => new Response(JSON.stringify({ tag_name: 'v9.9.9', html_url: 'https://github.com/iBobbyTS/dsh-custom-instruction-manager/releases/tag/v9.9.9' }), { status: 200 })
+    const fetchImpl = async () => new Response(JSON.stringify({ tag_name: 'v9.9.9', html_url: 'https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/releases/tag/v9.9.9' }), { status: 200 })
     const result = await checkLatestRelease(UPDATE_REPO, fetchImpl as typeof fetch)
     expect(result.ok).toBe(true)
     expect(result.latestVersion).toBe('9.9.9')
     expect(result.updateAvailable).toBe(true)
-    expect(result.url).toBe('https://github.com/iBobbyTS/dsh-custom-instruction-manager/releases/tag/v9.9.9')
+    expect(result.url).toBe('https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/releases/tag/v9.9.9')
   })
 
   it('reports up to date when the latest release matches', async () => {

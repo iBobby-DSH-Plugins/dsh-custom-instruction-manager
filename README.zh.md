@@ -17,7 +17,7 @@
 在 DSH Desktop 打开 **插件 → 添加 → Git 仓库**：
 
 ```text
-https://github.com/iBobbyTS/dsh-custom-instruction-manager.git
+https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager.git
 ```
 
 Git 安装直接使用仓库内预构建的 `lib/`，安装期间不编译插件。按提示重启对应 Host，然后打开 **侧边栏 → 其他插件**；配置位于 **插件** 中本插件的页面。只保留一份安装，避免重复注册。
@@ -27,10 +27,10 @@ Git 安装直接使用仓库内预构建的 `lib/`，安装期间不编译插件
 - 浏览本地技能目录，打开技能查看或编辑；用 **市场 → 扫描 → 导入** 添加技能。
 - 指令与 MCP 页面展示支持的文件和运行中的服务器配置，通过 DSH 扩展接口执行修改。
 - [使用指南、API 与故障排查](docs/guide.zh.md) · [English guide](docs/guide.md)
-- [开发设置与验证](CONTRIBUTING.md) · [开发规范](https://github.com/iBobbyTS/dsh-custom-instruction-manager/blob/main/AGENTS.md)
+- [开发设置与验证](CONTRIBUTING.md) · [开发规范](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/AGENTS.md)
 
 更新检查只查询本 Fork 的 GitHub release；尚无 release 时，不将上游版本推荐为本 Fork 更新。
 
-Fork 问题请提交到 [iBobbyTS/dsh-custom-instruction-manager](https://github.com/iBobbyTS/dsh-custom-instruction-manager/issues)。[上游讨论区](https://github.com/cheshireez/dsh-skill-hub/discussions) 保留作原项目参考。
+Fork 问题请提交到 [iBobby-DSH-Plugins/dsh-custom-instruction-manager](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/issues)。[上游讨论区](https://github.com/cheshireez/dsh-skill-hub/discussions) 保留作原项目参考。
 
 [MIT](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)。
