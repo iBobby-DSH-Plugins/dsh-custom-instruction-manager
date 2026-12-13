@@ -6,7 +6,6 @@ import type { ServerResponse } from 'node:http';
 import type { SkillDefinition, SkillSummary } from '@deepseek-ai/dsh-skill';
 import { type HubConfig, type WritableRoot } from '../protocol.ts';
 import { type SkillHubStore } from '../store.ts';
-import { type RouteFence } from './http.ts';
 /** Sources whose files the hub may write (the user-level filesystem roots). */
 export declare function isWritableSource(source: string): source is WritableRoot;
 /** Lookup options the hub forwards to the registry (cwd selects project roots). */
@@ -23,12 +22,6 @@ export interface SkillHubRouteDeps {
         get(name: string, options?: SkillLookupLike): Promise<SkillDefinition | undefined>;
     };
     store: SkillHubStore;
-    /**
-     * Request fence for the whole family: returns the rejection status (401/403)
-     * or `undefined` to proceed. Production passes the host's own `/api` fence
-     * (`ctx.connection.requestRejection`); absent falls back to literal loopback.
-     */
-    fence?: RouteFence;
     /** DSH home override (tests isolate the writable roots; defaults to ~/.dsh). */
     home?: string;
     /**

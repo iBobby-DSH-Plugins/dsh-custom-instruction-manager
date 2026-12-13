@@ -291,14 +291,14 @@ describe('mcp routes', () => {
     expect(res.status).toBe(409)
   })
 
-  it('rejects other methods and non-loopback requests', async () => {
+  it('rejects other methods and accepts the remote address of an admitted proxy', async () => {
     const wrongMethod = new FakeResponse()
     await routeFor(SKILL_HUB_API.mcp).handler(fakeReq('POST', SKILL_HUB_API.mcp), wrongMethod as never)
     expect(wrongMethod.status).toBe(405)
 
     const remote = new FakeResponse()
     await routeFor(SKILL_HUB_API.mcp).handler(fakeReq('GET', SKILL_HUB_API.mcp, undefined, '10.0.0.5'), remote as never)
-    expect(remote.status).toBe(403)
+    expect(remote.status).toBe(200)
   })
 
   it('refuses business routes while the master switch is off', async () => {

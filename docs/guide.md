@@ -13,7 +13,7 @@ The panel remembers the page you left — the top-level category (AGENTS.md / Sk
 - **Scan** — the whole project tree recursively, hard-pruning `.git` and `node_modules`, plus the page-local “excluded directories” list (`.agent-work` by default; it only affects this page). Workspaces whose directory is gone are skipped entirely; a nested workspace's subtree belongs only to the nested group, never to its parent. The scan itself never writes; only saving a body does.
 - **Index cache + stepped rescan** — the host keeps the last completed index: opening the page lays it out in one go (no cache → skip straight to the first scan), then rescans scope by scope — step 0 is the user level, one step per workspace — replacing the same position in the list as each step lands, so the page never flashes empty and converges to the fresh inventory; the result becomes the next cache. That index is also persisted to `$DSH_HOME/plugin/data/custom-instruction-manager/agents-index.json` and read back when the plugin loads (so on every dsh start), which means the first visit after a restart has content before the scan runs; if the home, the shared agents root or the excluded list changed, the stored key no longer matches and the file is treated as no cache. While scanning, “Rescan” turns into a disabled “Scanning (x%)”, where x = completed steps / total steps.
 
-**Sidebar → Other Plugins → MCP** — legacy `@deepseek-ai/dsh-mcp-client` Loader rows and DSH 0.2.2-rc.2 native MCP manager entries. Manager entries show their reported connection state, source and tools as read-only rows. Removed entries retained during failed or unfinished cleanup remain visible. The public manager view does not include transport, commands, credentials or configuration; the hub does not invent these values or edit/toggle/delete manager entries. Refresh reads their current state. Existing Loader rows retain their configuration controls (whether they come from a bundle layer, the profile patch or the home patch):
+**Sidebar → Other Plugins → MCP** — legacy `@deepseek-ai/dsh-mcp-client` Loader rows and DSH 0.3.0-rc.1 native MCP manager entries. Manager entries show their reported connection state, source and tools as read-only rows. Removed entries retained during failed or unfinished cleanup remain visible. The public manager view does not include transport, commands, credentials or configuration; the hub does not invent these values or edit/toggle/delete manager entries. Refresh reads their current state. Existing Loader rows retain their configuration controls (whether they come from a bundle layer, the profile patch or the home patch):
 
 - **One row per server** — name, transport (stdio / Streamable HTTP), status and current tool count. Loader status is Loaded / Starting / Failed / Disabled and describes plugin phase only. Manager entries show their reported connection, reconnect, waiting-credentials, closed or failure state.
 - **Config summary** — expand for the command/args/working directory or the URL, plus environment variables and headers; values are masked as `••••••` until “Show values”. The call timeout, abort-on-startup-failure flag and the patch row id ride along.
@@ -74,7 +74,7 @@ GitHub repo ──scan/import──▶ ~/.dsh/skills
                     /api/skill-hub/* ──▶ Panel (sidebar → Other Plugins)
 ```
 
-The skill catalog reads `ctx.skills.snapshot/get`; the Host registers its HTTP handlers through `ctx.webServer.register`. Routes sit behind dsh's own `/api` trust fence (loopback / the listener's bind address / `--trusted-host`), JSON.
+The skill catalog reads `ctx.skills.snapshot/get`. WebServer checks the origin and credentials. These routes also require the owner role. The MCP view lists the global definitions from `ctx.tools.getAll()`.
 
 ## HTTP API
 
@@ -116,7 +116,3 @@ The skill catalog reads `ctx.skills.snapshot/get`; the Host registers its HTTP h
 
 
 The plugin update check queries only this fork's GitHub releases; no published release is reported as unavailable, not as an upstream update.
-
-## DSH 0.2.2-rc.2 Web verification scope
-
-Real Web acceptance with all 14 local plugins verified a connected native-manager server as read-only with correctly attributed tools, a newly added legacy HTTP row alongside it, saving a temporary AGENTS.md file to disk, and discovery of a fixture skill. No native MCP configuration migration was performed. Desktop interaction and online account services remain untested.

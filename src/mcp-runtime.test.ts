@@ -60,7 +60,7 @@ describe('createMcpAccess.list', () => {
         { id: 'mcp-bare', config: { serverName: 'bare', command: 'y' } },
         { id: 'other-plugin', config: {} },
       ]),
-      tools: { schemas: () => [{ name: 'mcp__codegraph__explore', description: 'explore', parameters: { type: 'object', properties: { q: {} } } }] },
+      tools: { getAll: () => [{ name: 'mcp__codegraph__explore', description: 'explore', parameters: { type: 'object', properties: { q: {} } } }] },
       profileContext: { patchPath: '/tmp/cordis.patch.yml' },
     }))
     const facts = await access.list()
@@ -75,7 +75,7 @@ describe('createMcpAccess.list', () => {
   it('falls back to the Loader when pluginManager is absent, and reports it', async () => {
     const access = createMcpAccess(ctxOf({
       loader: loaderOf([{ id: 'mcp-pw', config: { serverName: 'playwright', command: 'npx' }, state: 2 }]),
-      tools: { schemas: () => [] },
+      tools: { getAll: () => [] },
     }))
     const facts = await access.list()
     expect(facts.canManage).toBe(false)
@@ -87,7 +87,7 @@ describe('createMcpAccess.list', () => {
     const access = createMcpAccess(ctxOf({
       pluginManager: { listPlugins: async () => { throw new Error('profile unreadable') }, setPluginEnabled: vi.fn() },
       loader: loaderOf([{ id: 'mcp-x', config: { serverName: 'x', command: 'x' }, state: 3 }]),
-      tools: { schemas: () => [] },
+      tools: { getAll: () => [] },
     }))
     const facts = await access.list()
     expect(facts.warnings.some((line) => line.includes('pluginManager.listPlugins() failed: profile unreadable'))).toBe(true)
@@ -125,7 +125,7 @@ describe('createMcpAccess.list', () => {
         ]),
         profileContext: { patchPath: path },
         configEditor: { entries: () => [{ id: 'mcp-foreign', options: { id: 'mcp-foreign', name: MCP_CLIENT_MODULE } }] },
-        tools: { schemas: () => [] },
+        tools: { getAll: () => [] },
       }))
       const facts = await access.list()
       expect(facts.managedIds).toEqual(['mcp-hub-a'])
@@ -144,7 +144,7 @@ describe('createMcpAccess.list', () => {
       const access = createMcpAccess(ctxOf({
         pluginManager: { listPlugins: async () => [row()], setPluginEnabled: vi.fn() },
         loader: loaderOf([{ id: 'mcp-codegraph', config: { serverName: 'codegraph', command: 'x' } }]),
-        tools: { schemas: () => [] },
+        tools: { getAll: () => [] },
         profileContext: { patchPath: path },
       }))
       const facts = await access.list()
@@ -159,11 +159,11 @@ describe('createMcpAccess.list', () => {
     const access = createMcpAccess(ctxOf({
       pluginManager: { listPlugins: async () => [row()], setPluginEnabled: vi.fn() },
       loader: loaderOf([{ id: 'mcp-codegraph', config: { serverName: 'codegraph', command: 'x' } }]),
-      tools: { schemas: () => { throw new Error('registry busy') } },
+      tools: { getAll: () => { throw new Error('registry busy') } },
     }))
     const facts = await access.list()
     expect(facts.tools).toEqual([])
-    expect(facts.warnings.join('\n')).toContain('tools.schemas() failed: registry busy')
+    expect(facts.warnings.join('\n')).toContain('tools.getAll() failed: registry busy')
   })
 })
 
@@ -218,7 +218,7 @@ describe('native rc.2 MCP manager views', () => {
     const access = createMcpAccess(ctxOf({
       mcpManager: { list: () => [{ name: 'native', configured: true, status: { state: 'connected', toolCount: 1, connectedAt: 0, lastError: 'private detail' } }] },
       pluginManager: { listPlugins: async () => [] }, loader: loaderOf([]),
-      tools: { schemas: () => [{ name: 'mcp__native__search' }] },
+      tools: { getAll: () => [{ name: 'mcp__native__search' }] },
     }))
     const facts = await access.list()
     expect(facts.managerServers).toEqual([{ name: 'native', configured: true, status: { state: 'connected' } }])

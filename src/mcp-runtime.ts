@@ -4,6 +4,7 @@
  * Manager-owned entries stay read-only and never expose raw configuration.
  */
 
+import type {} from '@deepseek-ai/dsh-tools'
 import { readFile } from 'node:fs/promises'
 import type { McpEditBlockedReason, McpPhase, McpReadOnlyReason } from './protocol.ts'
 import { McpAccessError, MCP_CLIENT_MODULE, type McpAccess, type McpListFacts, type McpManagerServerFact, type McpToggleOutcome } from './mcp.ts'
@@ -46,9 +47,7 @@ interface LoaderLike {
 }
 
 /** dsh 的工具注册表子集。 */
-interface ToolsLike {
-  schemas(): readonly { name: string; description?: string; parameters?: unknown }[]
-}
+type ToolsLike = Pick<import('@deepseek-ai/cordis').Context['tools'], 'getAll'>
 
 /** dsh 的 profileContext 子集。 */
 interface ProfileContextLike {
@@ -159,13 +158,13 @@ export function createMcpAccess(get: (name: string) => unknown): McpAccess {
       if (rows.length > 0) warnings.push('tools service is absent: tool lists are unavailable')
     } else {
       try {
-        toolFacts = tools.schemas().map((tool) => ({
+        toolFacts = tools.getAll().map((tool) => ({
           name: tool.name,
           ...(tool.description !== undefined ? { description: tool.description } : {}),
           ...(tool.parameters !== undefined ? { parameters: tool.parameters } : {}),
         }))
       } catch (error) {
-        warnings.push('tools.schemas() failed: ' + messageOf(error))
+        warnings.push('tools.getAll() failed: ' + messageOf(error))
       }
     }
 

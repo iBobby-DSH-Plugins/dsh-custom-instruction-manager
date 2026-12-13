@@ -9,14 +9,14 @@ import { existsSync, readFileSync } from 'node:fs'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { apply } from './index.ts'
 import { MCP_CLIENT_MODULE } from './mcp.ts'
 import { readManagedBlock } from './mcp-patch.ts'
 
 /** Minimal context double: records what the plugin registers, exposes a controllable fiber. */
 function fakeHost(services: Record<string, unknown> = {}) {
-  const routes: Array<{ path: string; handler: (req: unknown, res: unknown) => Promise<void> }> = []
+  const routes: Array<{ path: string; auth?: string; handler: (req: unknown, res: unknown, peer?: { principal: { kind: string } }) => Promise<void> }> = []
   const injected: Array<(context: unknown) => void> = []
   let effects = 0
   const fiber: { uid: number | null } = { uid: 1 }
@@ -31,7 +31,7 @@ function fakeHost(services: Record<string, unknown> = {}) {
       get: async () => undefined,
     },
     webServer: {
-      register: (route: { path: string; handler: (req: unknown, res: unknown) => Promise<void> }) => {
+      register: (route: { path: string; auth?: string; handler: (req: unknown, res: unknown, peer?: { principal: { kind: string } }) => Promise<void> }) => {
         routes.push(route)
         return () => {}
       },
@@ -145,14 +145,18 @@ describe('MCP wiring (apply → route → dsh services)', () => {
           yield { id: 'mcp-codegraph', fiber: { state: 2 }, options: { name: MCP_CLIENT_MODULE, config: { transport: 'stdio', serverName: 'codegraph', command: 'codegraph' } } }
         },
       },
-      tools: { schemas: () => [{ name: 'mcp__codegraph__explore', description: 'explore', parameters: { type: 'object', properties: { q: {} } } }] },
+      tools: { getAll: () => [{ name: 'mcp__codegraph__explore', description: 'explore', parameters: { type: 'object', properties: { q: {} } } }] },
       profileContext: { patchPath: '/tmp/cordis.patch.yml' },
     })
     apply(host.context as never, undefined)
     const route = host.routes.find((entry) => entry.path === '/api/skill-hub/mcp')
     expect(route).toBeDefined()
     const res = new FakeResponse()
-    await route!.handler(fakeRequest(), res)
+    expect(route!.auth).toBe('required')
+    const refusal = { writeHead: vi.fn(), end: vi.fn() }
+    await route!.handler(fakeRequest(), refusal, { principal: { kind: 'guest' } })
+    expect(refusal.writeHead).toHaveBeenCalledWith(403)
+    await route!.handler(fakeRequest(), res, { principal: { kind: 'owner' } })
     expect(res.status).toBe(200)
     const body = JSON.parse(res.body) as { servers: Array<{ serverName: string; tools: Array<{ name: string }> }>; canManage: boolean; configPath: string }
     expect(body.canManage).toBe(true)
@@ -181,7 +185,7 @@ describe('MCP wiring (apply → route → dsh services)', () => {
             }
           },
         },
-        tools: { schemas: () => [] },
+        tools: { getAll: () => [] },
         profileContext: { patchPath },
         hmr: { runExclusive: (run: () => Promise<unknown>) => run() },
         configEditor: { entries: () => [], configuration: () => [], edit: async () => {} },
@@ -190,7 +194,7 @@ describe('MCP wiring (apply → route → dsh services)', () => {
       const route = host.routes.find((entry) => entry.path === '/api/skill-hub/mcp/save')
       expect(route).toBeDefined()
       const res = new FakeResponse()
-      await route!.handler(fakePost({ server: { serverName: 'demo', transport: 'stdio', command: 'node', args: ['server.js'] } }, '/api/skill-hub/mcp/save'), res)
+      await route!.handler(fakePost({ server: { serverName: 'demo', transport: 'stdio', command: 'node', args: ['server.js'] } }, '/api/skill-hub/mcp/save'), res, { principal: { kind: 'owner' } })
       expect(res.status).toBe(200)
       const body = JSON.parse(res.body) as { application: string; entryId: string; mcp: { servers: Array<{ serverName: string; managed: boolean }> } }
       expect(body).toMatchObject({ application: 'applied', entryId: 'mcp-hub-demo' })

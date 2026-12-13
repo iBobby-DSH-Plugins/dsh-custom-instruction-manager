@@ -8,8 +8,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { WebRoute, WebRouteKind } from '@deepseek-ai/dsh-host-webserver';
 import { type SkillHubRouteDeps } from './deps.ts';
-export { MAX_JSON_BODY_BYTES, STORE_ERROR_STATUS, isLoopbackRequest, loopbackOnlyFence, pathExists, queryParam, readJsonBody, readNumber, readString, readStrings, writeError, writeFileFailure, writeJson, writeRouteError, } from './http.ts';
-export type { RouteFence } from './http.ts';
+export { MAX_JSON_BODY_BYTES, STORE_ERROR_STATUS, pathExists, queryParam, readJsonBody, readNumber, readString, readStrings, writeError, writeFileFailure, writeJson, writeRouteError, } from './http.ts';
 export { configOf, disabledGate, homeOf, isWritableSource, resolveWritableSkill, savedOf, } from './deps.ts';
 export type { SkillHubRouteDeps, SkillLookupLike, WritableSkill, WritableSkillRefusal, WritableSkillResult, } from './deps.ts';
 export { buildCollections, buildGroups } from './collection.ts';
@@ -48,16 +47,6 @@ export interface RouteSpec {
     skipGate?: boolean;
     handler: RouteHandler;
 }
-/**
- * Wrap one handler in the shared request fences. Order matches the
- * original per-handler prologue: trust fence → HTTP method → master
- * switch → JSON body. The outer catch maps errors onto the JSON error
- * body (preserving RepoFetchError status codes).
- *
- * The trust fence is the host's `/api` model (`deps.fence`) whenever the
- * composition mounts Connection, so a reverse-proxied deployment is judged by
- * the same authorities dsh already trusts; without that service the historical
- * literal-loopback check stands in.
- */
+/** Validate method, feature state and request body after Host admission. */
 export declare function createRoute(deps: SkillHubRouteDeps, spec: RouteSpec): WebRoute;
 //# sourceMappingURL=helpers.d.ts.map

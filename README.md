@@ -8,11 +8,11 @@ This is a fork of [cheshireez/dsh-skill-hub](https://github.com/cheshireez/dsh-s
 
 ## Compatibility
 
-Verified: DSH 0.2.2-rc.2 (source review, target SDK checks and Web acceptance with all 14 local plugins). Web checks covered a connected native-manager server displayed read-only with its tools attributed, a legacy HTTP row added alongside it, saving a temporary AGENTS.md file to disk, and discovering a fixture skill. Desktop interaction and online account services have not been tested.
+Verified with DSH 0.3.0-rc.1 through source review, automated checks and an isolated Web session. The instruction, skill and MCP views loaded. Desktop verification covered the sidebar entry only.
 
 ## Install
 
-Requires Node `^22.19 || >=24`.
+Requires Node `^24.22.3 || >=26.13.1`.
 
 In DSH Desktop, open **Plugins → Add → Git repository**:
 

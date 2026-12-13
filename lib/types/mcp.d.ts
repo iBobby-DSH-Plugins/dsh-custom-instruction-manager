@@ -23,7 +23,7 @@ export interface McpServerFacts {
     patchId?: string;
     readOnlyReason?: McpReadOnlyReason;
 }
-/** 工具表里的一行（ctx.tools.schemas() 的可见子集）。 */
+/** 工具表里的一行（ctx.tools.getAll() 的可见子集）。 */
 export interface McpToolFact {
     name: string;
     description?: string;

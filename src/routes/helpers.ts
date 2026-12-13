@@ -9,13 +9,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { WebRoute, WebRouteKind } from '@deepseek-ai/dsh-host-webserver'
 import { disabledGate, type SkillHubRouteDeps } from './deps.ts'
-import { loopbackOnlyFence, readJsonBody, writeError, writeRouteError } from './http.ts'
+import { readJsonBody, writeError, writeRouteError } from './http.ts'
 
 export {
   MAX_JSON_BODY_BYTES,
   STORE_ERROR_STATUS,
-  isLoopbackRequest,
-  loopbackOnlyFence,
   pathExists,
   queryParam,
   readJsonBody,
@@ -27,7 +25,6 @@ export {
   writeJson,
   writeRouteError,
 } from './http.ts'
-export type { RouteFence } from './http.ts'
 export {
   configOf,
   disabledGate,
@@ -89,28 +86,12 @@ export interface RouteSpec {
   handler: RouteHandler
 }
 
-/**
- * Wrap one handler in the shared request fences. Order matches the
- * original per-handler prologue: trust fence → HTTP method → master
- * switch → JSON body. The outer catch maps errors onto the JSON error
- * body (preserving RepoFetchError status codes).
- *
- * The trust fence is the host's `/api` model (`deps.fence`) whenever the
- * composition mounts Connection, so a reverse-proxied deployment is judged by
- * the same authorities dsh already trusts; without that service the historical
- * literal-loopback check stands in.
- */
+/** Validate method, feature state and request body after Host admission. */
 export function createRoute(deps: SkillHubRouteDeps, spec: RouteSpec): WebRoute {
-  const fence = deps.fence ?? loopbackOnlyFence
   return {
     kind: spec.kind ?? 'exact',
     path: spec.path,
     handler: async (req, res) => {
-      const rejection = fence(req)
-      if (rejection !== undefined) {
-        writeError(res, rejection, rejection === 401 ? 'unauthorized: browser session required' : 'forbidden: untrusted authority')
-        return
-      }
       if (!spec.methods.includes(req.method as 'GET' | 'POST')) {
         writeError(res, 405, 'method not allowed: ' + (req.method ?? ''))
         return

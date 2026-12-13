@@ -13,8 +13,6 @@ import type { SettingsForms, SettingsNamespace, SettingsPathOp } from '@deepseek
 // loader's `fiber.runtime.Config` handling) only exist here. Every official
 // plugin imports it under this name.
 import z from '@deepseek-ai/schemastery'
-// Type-only, for the `ctx.connection` augmentation (the `/api` trust fence).
-import type {} from '@deepseek-ai/dsh-client-connection'
 import type {} from '@deepseek-ai/dsh-host-webserver'
 import type {} from '@deepseek-ai/dsh-skill'
 import type {} from '@deepseek-ai/dsh-session-query'
@@ -24,7 +22,7 @@ import { hydrateAgentsRoster } from './agents-index.ts'
 import { createMcpConfig } from './mcp-config.ts'
 import { createMcpAccess } from './mcp-runtime.ts'
 import { SkillHubProvider } from './provider.ts'
-import { hostTrustFence, makeRoutes, type SkillHubRouteDeps } from './routes.ts'
+import { makeRoutes, type SkillHubRouteDeps } from './routes.ts'
 import { createSkillStatsReader, asPersistenceSeam, type SessionPersistenceLike, type SessionQueryLike, type SkillStatsReader } from './stats.ts'
 import { migrateLegacyData } from './data-migrate.ts'
 import { SkillHubStore } from './store.ts'
@@ -289,16 +287,6 @@ export function apply(ctx: Context, config?: Config): void {
         const deps: SkillHubRouteDeps = {
           skills: ctx.skills,
           store,
-          // The host's own `/api` trust fence (loopback ∪ bind address ∪
-          // --trusted-host ∪ browser session). Read per request: Connection
-          // may be provided after this plugin starts, and a one-shot read here
-          // would latch the literal-loopback fallback for the whole process.
-          // A *persistent* absence means the upstream composition changed —
-          // say so once instead of silently re-creating issue #17.
-          fence: hostTrustFence(
-            () => ctx.get('connection'),
-            () => ctx.logger.warn('[dsh-skill-hub] Connection service absent: routes fall back to literal-loopback; reverse-proxy deployments will 403 until it mounts'),
-          ),
           invalidate: () => { providerControl?.invalidate() },
           // MCP 域：只读 dsh 的 pluginManager / loader / tools 服务，缺服务时页面
           // 降级（不阻塞本插件其余部分）。每次请求现读，服务晚挂载也能自愈。
@@ -314,7 +302,18 @@ export function apply(ctx: Context, config?: Config): void {
         // 打开页面可以立即铺出来，随后的分步重扫再刷新它。读盘失败就是没有
         // 缓存，页面照常从第一轮扫描开始。
         void hydrateAgentsRoster(deps)
-        const disposers = makeRoutes(deps).map((route) => ctx.webServer.register(route))
+        const disposers = makeRoutes(deps).map((route) => ctx.webServer.register({
+          ...route,
+          auth: 'required',
+          handler(req, res, peer) {
+            if (peer?.principal.kind !== 'owner') {
+              res.writeHead(403)
+              res.end('owner access required')
+              return
+            }
+            return route.handler(req, res, peer)
+          },
+        }))
         return () => {
           for (const dispose of disposers) dispose()
         }
