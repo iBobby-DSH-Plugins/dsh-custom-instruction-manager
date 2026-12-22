@@ -1,38 +1,33 @@
-# dsh-skill-hub
+# 指令与技能管理
 
-[中文](README.zh.md) · [English](README.md)
+简体中文 · [English](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/README.en.md)
 
-A GUI hub for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): browse and edit instruction files and skills, manage skill sources and MCP servers, inspect discovery problems, and view token and invocation counts.
+在同一面板编辑 AGENTS.md、管理技能和 MCP 服务，查看 Token 与调用统计。
 
-This is a fork of [cheshireez/dsh-skill-hub](https://github.com/cheshireez/dsh-skill-hub). **This fork is distributed from GitHub; the npm package `dsh-skill-hub` is the upstream release.**
+![按来源分组的技能目录和筛选器](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/main/docs/images/catalog.webp)
 
-## Compatibility
+已验证 DSH 0.3.0-rc.4 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
 
-Verified with DSH 0.3.0-rc.4 through source review, automated tests and isolated Web loading.
+插件声明的 Node.js 版本范围 `^22.19.0 || >=24.0.0`
 
-Verified with DSH 0.3.0-rc.1 through source review, automated checks and an isolated Web session. The instruction, skill and MCP views loaded. Desktop verification covered the sidebar entry only.
+## 安装与使用
 
-## Install
-
-Requires Node `^24.22.3 || >=26.13.1`.
-
-In DSH Desktop, open **Plugins → Add → Git repository**:
+在 DSH Desktop 的「插件 → 添加插件 → Git 仓库」中粘贴以下地址，安装后完全退出并重新打开 DSH。
 
 ```text
 https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager.git
 ```
 
-Git installation uses the checked-in prebuilt `lib/`; installation does not compile the plugin. Restart the corresponding Host when prompted, then open **sidebar → Other Plugins**. Configuration is on this plugin's page in **Plugins**. Keep one installation to avoid duplicate registration.
+打开侧边栏的「其他插件」，选择指令、技能或 MCP 页面。请只安装一个版本，避免与上游 `dsh-skill-hub` 重复注册。
 
-## Use and documentation
+## 管理本地技能
 
-- Browse the local skill catalog, open a skill to inspect or edit it, or use **Market → Scan → Import** to add skills.
-- The instruction and MCP pages expose the supported files and running server configuration; changes use DSH's extension APIs.
-- [User guide, API and troubleshooting](docs/guide.md) · [中文指南](docs/guide.zh.md)
-- [Development setup and checks](CONTRIBUTING.md) · [Development rules](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/AGENTS.md)
+- 打开技能检查说明、来源与发现问题，再编辑或切换启用状态。
+- 从「市场 → 扫描 → 导入」添加技能。导入前检查来源与内容。
+- 修改指令文件会写回本地。MCP 页面管理当前服务配置。
 
-Update checks refer to this fork's GitHub releases. A missing fork release is not an upstream update.
+[使用与排错](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/docs/guide.zh.md) · [开发](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/CONTRIBUTING.md)
 
-Report fork issues at [iBobby-DSH-Plugins/dsh-custom-instruction-manager](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/issues). [Upstream discussions](https://github.com/cheshireez/dsh-skill-hub/discussions) remain a reference for the original project.
+## 来源与许可
 
-Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from cheshireez/dsh-skill-hub](THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.
+iBobby 的原创代码和文档采用 [MITNC-1.0](LICENSE)。[cheshireez/dsh-skill-hub 的上游内容](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/THIRD_PARTY_NOTICES.md)保留 MIT 许可，不受 MITNC 附加限制。
