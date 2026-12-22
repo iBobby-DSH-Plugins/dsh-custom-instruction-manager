@@ -35,4 +35,4 @@ Update checks refer to this fork's GitHub releases. A missing fork release is no
 
 Report fork issues at [iBobby-DSH-Plugins/dsh-custom-instruction-manager](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/issues). [Upstream discussions](https://github.com/cheshireez/dsh-skill-hub/discussions) remain a reference for the original project.
 
-[MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md).
+Original code, modifications, prompts and documentation by iBobby use [MITNC-1.0](LICENSE). [Upstream material from cheshireez/dsh-skill-hub](THIRD_PARTY_NOTICES.md) retains its MIT license without MITNC restrictions.

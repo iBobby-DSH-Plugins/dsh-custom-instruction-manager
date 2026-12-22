@@ -82,7 +82,7 @@ usual local-dev setup), `lib/` is picked up on the next `dsh web` restart — no
 ## License
 
 By contributing, you agree that your contributions will be licensed under the
-[MIT License](LICENSE).
+[upstream MIT terms](THIRD_PARTY_NOTICES.md). This does not change the [MITNC-1.0 license](LICENSE) for iBobby’s original work.
 
 ## Build and distribution checks
 

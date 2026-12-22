@@ -35,4 +35,4 @@ Git 安装直接使用仓库内预构建的 `lib/`，安装期间不编译插件
 
 Fork 问题请提交到 [iBobby-DSH-Plugins/dsh-custom-instruction-manager](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/issues)。[上游讨论区](https://github.com/cheshireez/dsh-skill-hub/discussions) 保留作原项目参考。
 
-[MIT](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)。
+iBobby 的原创代码、修改、提示词和文档采用 [MITNC-1.0](LICENSE)。[上游 cheshireez/dsh-skill-hub](THIRD_PARTY_NOTICES.md) 的代码保留 MIT 许可，不受 MITNC 附加限制。
