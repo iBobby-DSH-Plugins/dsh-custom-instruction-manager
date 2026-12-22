@@ -8,7 +8,7 @@ This is a fork of [cheshireez/dsh-skill-hub](https://github.com/cheshireez/dsh-s
 
 ## Compatibility
 
-Verified with DSH 0.3.0-rc.2 through source review, automated tests and isolated Web loading.
+Verified with DSH 0.3.0-rc.4 through source review, automated tests and isolated Web loading.
 
 Verified with DSH 0.3.0-rc.1 through source review, automated checks and an isolated Web session. The instruction, skill and MCP views loaded. Desktop verification covered the sidebar entry only.
 
