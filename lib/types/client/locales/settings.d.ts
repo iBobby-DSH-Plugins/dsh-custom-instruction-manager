@@ -1,6 +1,6 @@
 /** 设置卡。从 locales.ts 按前缀拆出，键集合不变。 */
 export declare const zhSettings: {
-    readonly 'settings.title': "自定义指令管理器";
+    readonly 'settings.title': "指令与技能管理";
     readonly 'settings.description': "管理 AGENTS.md 指令文件与本地技能目录：浏览、编辑、来源同步与新建。";
     readonly 'settings.enabled': "启用插件";
     readonly 'settings.enabledHint': "关闭后本插件的路由与入口全部下线。";

@@ -1,6 +1,6 @@
 /** 设置卡。从 locales.ts 按前缀拆出，键集合不变。 */
 export const zhSettings = {
-  'settings.title': '自定义指令管理器',
+  'settings.title': '指令与技能管理',
   'settings.description': '管理 AGENTS.md 指令文件与本地技能目录：浏览、编辑、来源同步与新建。',
   'settings.enabled': '启用插件',
   'settings.enabledHint': '关闭后本插件的路由与入口全部下线。',
@@ -36,7 +36,7 @@ export const zhSettings = {
 } as const
 
 export const enSettings: Record<keyof typeof zhSettings, string> = {
-  'settings.title': 'Custom Instruction Manager',
+  'settings.title': 'Instructions & Skills',
   'settings.description': 'Manage AGENTS.md instruction files and the local skill catalog: browse, edit, sync, and scaffold.',
   'settings.enabled': 'Enable plugin',
   'settings.enabledHint': 'Disables this plugin’s routes and entries.',

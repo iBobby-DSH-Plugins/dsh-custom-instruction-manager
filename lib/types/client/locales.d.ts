@@ -15,7 +15,7 @@ export declare const zh: {
     readonly 'tokens.downloading': "下载中…";
     readonly 'tokens.removing': "删除中…";
     readonly 'tokens.loadingModels': "读取模型列表…";
-    readonly 'settings.title': "自定义指令管理器";
+    readonly 'settings.title': "指令与技能管理";
     readonly 'settings.description': "管理 AGENTS.md 指令文件与本地技能目录：浏览、编辑、来源同步与新建。";
     readonly 'settings.enabled': "启用插件";
     readonly 'settings.enabledHint': "关闭后本插件的路由与入口全部下线。";
@@ -355,7 +355,7 @@ export declare const zh: {
     readonly 'agents.error': "扫描失败：{error}";
     readonly 'about.title': "关于「其他插件」";
     readonly 'about.plugin': "插件";
-    readonly 'about.pluginName': "自定义指令管理器";
+    readonly 'about.pluginName': "指令与技能管理";
     readonly 'about.version': "版本";
     readonly 'about.update': "更新";
     readonly 'about.unknownVersion': "未知";

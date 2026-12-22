@@ -33,7 +33,7 @@ export declare const zhCommon: {
     readonly 'agents.error': "扫描失败：{error}";
     readonly 'about.title': "关于「其他插件」";
     readonly 'about.plugin': "插件";
-    readonly 'about.pluginName': "自定义指令管理器";
+    readonly 'about.pluginName': "指令与技能管理";
     readonly 'about.version': "版本";
     readonly 'about.update': "更新";
     readonly 'about.unknownVersion': "未知";
