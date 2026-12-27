@@ -61,15 +61,21 @@ export async function workspaceEntries(home: string): Promise<WorkspaceEntry[]> 
       ? tables.workspaces as Record<string, unknown>
       : undefined
     if (workspaces === undefined) return []
+    const environments = tables?.environments as Record<string, { resources?: unknown }> | undefined
     const byId = new Map<string, WorkspaceEntry>()
     for (const [id, record] of Object.entries(workspaces)) {
-      const entry = record as { path?: unknown; title?: unknown } | null
+      const entry = record as { defaultEnvironmentId?: unknown; path?: unknown; title?: unknown } | null
       if (entry === null || typeof entry !== 'object') continue
-      if (typeof entry.path !== 'string' || entry.path === '') continue
+      const idOfEnvironment = entry.defaultEnvironmentId
+      const resources = typeof idOfEnvironment === 'string' ? environments?.[idOfEnvironment]?.resources : undefined
+      const main = Array.isArray(resources) ? resources[0] : undefined
+      // v3 owns paths on environments. Never use a stale path if that environment is missing.
+      const path: unknown = idOfEnvironment === undefined ? entry.path : main?.kind === 'dir' ? main.path : undefined
+      if (typeof path !== 'string' || path === '') continue
       byId.set(id, {
         id,
-        path: entry.path,
-        title: typeof entry.title === 'string' && entry.title !== '' ? entry.title : entry.path,
+        path,
+        title: typeof entry.title === 'string' && entry.title !== '' ? entry.title : path,
       })
     }
     // global.workspaceIds 决定显示顺序；不在表里的 id 忽略，表里多出来的

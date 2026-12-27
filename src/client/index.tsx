@@ -31,7 +31,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 // Type-only: pulls the LocaleNamespaceMap merge table.
 import type {} from '@deepseek-ai/dsh-client-ui-slots'
 // Type-only: pulls the Context merge for ctx.inputTriggers (slash-dots wiring).
-import type {} from '@deepseek-ai/dsh-client-ui-input-trigger/client'
+import type {} from '@deepseek-ai/dsh-client-input-trigger/client'
 // Type-only: pulls the plugin-manager SlotMap merge (plugins.bundle.config).
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 // Type-only: pulls the connection/reset event.

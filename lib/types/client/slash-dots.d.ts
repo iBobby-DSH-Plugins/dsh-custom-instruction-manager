@@ -20,7 +20,7 @@
  */
 import type { Context as ClientContext } from '@deepseek-ai/cordis';
 import type { ConfigForm } from '@deepseek-ai/dsh-client-ui-settings/client';
-import type { InputTriggerServiceContract, InputTriggerSource } from '@deepseek-ai/dsh-client-ui-input-trigger/client';
+import type { InputTriggerServiceContract, InputTriggerSource } from '@deepseek-ai/dsh-client-input-trigger/client';
 import type { HubSettingsValue } from '../protocol.ts';
 import type { SkillHubApi } from './api.ts';
 /**

@@ -6,7 +6,7 @@
 
 ![按来源分组的技能目录和筛选器](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/main/docs/images/catalog.webp)
 
-已验证 DSH 0.3.0-rc.4 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
+已验证 DSH 0.4.0-rc.1 的源码、自动化检查及隔离 Web 加载，尚未在该版 Desktop 实测。
 
 插件声明的 Node.js 版本范围 `^22.19.0 || >=24.0.0`
 

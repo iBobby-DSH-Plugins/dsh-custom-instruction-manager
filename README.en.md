@@ -6,7 +6,7 @@ Edit AGENTS.md, manage skills and MCP servers, and inspect token and invocation 
 
 ![Skill filters and sources](https://raw.githubusercontent.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/main/docs/images/catalog.webp)
 
-DSH 0.3.0-rc.4 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending.
+DSH 0.4.0-rc.1 verified by source review, automated checks and isolated Web loading. Desktop testing on this version is pending.
 
 Plugin Node.js range `^22.19.0 || >=24.0.0`
 

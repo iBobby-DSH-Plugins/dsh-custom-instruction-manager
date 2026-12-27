@@ -183,8 +183,13 @@ describe('skill-hub routes', () => {
     await writeFile(join(home, 'storages', 'workspace.json'), JSON.stringify({
       tables: {
         workspaces: {
-          a: { title: 'Alpha', path: '/ws/a' },
-          b: { title: 'Beta', path: '/ws/b' },
+          a: { title: 'Alpha', defaultEnvironmentId: 'env-a' },
+          b: { title: 'Beta', defaultEnvironmentId: 'env-b' },
+          missing: { defaultEnvironmentId: 'deleted', path: '/stale' },
+        },
+        environments: {
+          'env-a': { resources: [{ kind: 'dir', path: '/ws/a' }, { kind: 'dir', path: '/extra' }] },
+          'env-b': { resources: [{ kind: 'dir', path: '/ws/b' }] },
         },
       },
     }), 'utf8')
@@ -220,8 +225,13 @@ describe('skill-hub routes', () => {
       global: { workspaceIds: ['b', 'a', 'missing'] },
       tables: {
         workspaces: {
-          a: { title: 'Alpha', path: '/ws/a' },
-          b: { title: 'Beta', path: '/ws/b' },
+          a: { title: 'Alpha', defaultEnvironmentId: 'env-a' },
+          b: { title: 'Beta', defaultEnvironmentId: 'env-b' },
+          missing: { defaultEnvironmentId: 'deleted', path: '/stale' },
+        },
+        environments: {
+          'env-a': { resources: [{ kind: 'dir', path: '/ws/a' }, { kind: 'dir', path: '/extra' }] },
+          'env-b': { resources: [{ kind: 'dir', path: '/ws/b' }] },
         },
       },
     }), 'utf8')
