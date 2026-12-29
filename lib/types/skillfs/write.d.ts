@@ -29,8 +29,13 @@ export declare function readFileSnapshot(path: string): Promise<FileSnapshot | u
  * @param mode - 原文件的 stat.mode；缺省按 0o644 新建。
  * @returns 写回后的文件大小与 mtime。
  */
-export declare function writeTextAtomic(path: string, text: string, mode?: number): Promise<{
+export declare function writeTextAtomic(path: string, text: string, mode?: number, guard?: {
+    before: FileSnapshot;
+    conflict: (latest: FileSnapshot) => Error;
+}): Promise<{
     size: number;
     modifiedAt: number;
 }>;
+/** Keep version validation and publication in one critical section per file. */
+export declare function withFileEdit<T>(path: string, edit: () => Promise<T>): Promise<T>;
 //# sourceMappingURL=write.d.ts.map

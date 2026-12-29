@@ -884,6 +884,21 @@ describe('skill-hub routes', () => {
     return { name, content, expectedMtime: info.mtimeMs, expectedSize: info.size }
   }
 
+  it('serializes concurrent saves of both skill bodies and project instructions', async () => {
+    const skill = await seedSkill('demo', '---\nname: demo\ndescription: Demo\n---\n\n# Old body\n')
+    const file = join(home, 'AGENTS.md')
+    await writeFile(file, '# Original text')
+    for (const [route, target] of [[SKILL_HUB_API.skillContent, skill], [SKILL_HUB_API.agentsFileSave, file]] as const) {
+      const before = await saveBody('demo', '', target)
+      const codes = await Promise.all(['first', 'other'].map(async content => {
+        const res = new FakeResponse()
+        await routeFor(route).handler(fakeReq('POST', route, { ...before, path: target, content }), res as never)
+        return res.status
+      }))
+      expect(codes.sort()).toEqual([200, 409])
+    }
+  })
+
   it('writes the skill body back and leaves the frontmatter untouched', async () => {
     const text = '---\nname: demo\ndescription: Demo\n---\n\n# Old body\n'
     const file = await seedSkill('demo', text)

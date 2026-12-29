@@ -23,7 +23,7 @@ import { readdir, readFile, realpath, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { resolveExcludeDirs, type EditSnapshot, type InstructionFileDetail, type InstructionFileRef, type InstructionGroup, type InstructionRoster } from './protocol.ts'
-import { readFileSnapshot, writeTextAtomic } from './skillfs/write.ts'
+import { readFileSnapshot, withFileEdit, writeTextAtomic, type FileSnapshot } from './skillfs/write.ts'
 import { agentsHome, dshHome } from './store.ts'
 import { workspaceEntries } from './routes/catalog-data.ts'
 import { configOf, type SkillHubRouteDeps } from './routes/deps.ts'
@@ -402,19 +402,21 @@ export async function saveInstructionFile(
 ): Promise<{ path: string; size: number; modifiedAt: number }> {
   const ref = await instructionRefOf(deps, absolutePath, scan)
   if (ref === undefined) throw new InstructionFileError('not an instruction file on this page: ' + absolutePath, 404)
-  const snapshot = await readFileSnapshot(ref.absolute)
-  if (snapshot === undefined) throw new InstructionFileError('cannot read file: ' + absolutePath, 404)
-  if (Buffer.byteLength(content, 'utf8') > MAX_DETAIL_BYTES) {
-    throw new InstructionFileError('instruction file is too large to save (limit ' + MAX_DETAIL_BYTES + ' bytes)', 413)
-  }
-  if (expected?.modifiedAt !== undefined && expected.size !== undefined
-    && (expected.modifiedAt !== snapshot.modifiedAt || expected.size !== snapshot.size)) {
-    throw new StaleContentError('file changed on disk since it was loaded', {
-      content: snapshot.text,
-      modifiedAt: snapshot.modifiedAt,
-      size: snapshot.size,
+  return withFileEdit(ref.absolute, async () => {
+    const snapshot = await readFileSnapshot(ref.absolute)
+    if (snapshot === undefined) throw new InstructionFileError('cannot read file: ' + absolutePath, 404)
+    if (Buffer.byteLength(content, 'utf8') > MAX_DETAIL_BYTES) {
+      throw new InstructionFileError('instruction file is too large to save (limit ' + MAX_DETAIL_BYTES + ' bytes)', 413)
+    }
+    const conflict = (latest: FileSnapshot) => new StaleContentError('file changed on disk since it was loaded', {
+      content: latest.text, modifiedAt: latest.modifiedAt, size: latest.size,
     })
-  }
-  const written = await writeTextAtomic(ref.absolute, content, snapshot.mode)
-  return { path: ref.absolute, ...written }
+    if (expected?.modifiedAt !== undefined && expected.size !== undefined
+      && (expected.modifiedAt !== snapshot.modifiedAt || expected.size !== snapshot.size)) {
+      throw conflict(snapshot)
+    }
+    const written = await writeTextAtomic(ref.absolute, content, snapshot.mode, { before: snapshot, conflict })
+    return { path: ref.absolute, ...written }
+  })
+
 }

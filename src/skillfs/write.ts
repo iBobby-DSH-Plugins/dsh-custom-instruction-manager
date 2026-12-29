@@ -8,8 +8,8 @@
  */
 
 import { randomBytes } from 'node:crypto'
-import { chmod, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
-import { basename, dirname, join } from 'node:path'
+import { chmod, realpath, utimes, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { basename, dirname, join, resolve } from 'node:path'
 
 /** One read: the text plus the metadata a later save compares against. */
 export interface FileSnapshot {
@@ -49,7 +49,7 @@ export async function readFileSnapshot(path: string): Promise<FileSnapshot | und
  * @param mode - 原文件的 stat.mode；缺省按 0o644 新建。
  * @returns 写回后的文件大小与 mtime。
  */
-export async function writeTextAtomic(path: string, text: string, mode?: number): Promise<{ size: number; modifiedAt: number }> {
+export async function writeTextAtomic(path: string, text: string, mode?: number, guard?: { before: FileSnapshot; conflict: (latest: FileSnapshot) => Error }): Promise<{ size: number; modifiedAt: number }> {
   const permissions = mode === undefined ? 0o644 : mode & 0o777
   // 点前缀 + .tmp 后缀：既不进发现范围（不是 SKILL.md / *.md / AGENTS.md），
   // 也不会被用户当成技能文件看见。
@@ -57,6 +57,18 @@ export async function writeTextAtomic(path: string, text: string, mode?: number)
   try {
     await writeFile(temp, text, { encoding: 'utf8', mode: permissions })
     await chmod(temp, permissions)
+    if (guard) {
+      const { before } = guard
+      // Keep the public mtime/size version distinct even on coarse filesystems.
+      const next = await stat(temp)
+      if (next.size === before.size && next.mtimeMs === before.modifiedAt) {
+        await utimes(temp, next.atime, new Date(before.modifiedAt + 1000))
+      }
+      const latest = await readFileSnapshot(path)
+      if (!latest) throw new Error('file disappeared or became unreadable during save')
+      if (latest.modifiedAt !== before.modifiedAt || latest.size !== before.size || latest.text !== before.text)
+        throw guard.conflict(latest)
+    }
     await rename(temp, path)
   } catch (error) {
     await rm(temp, { force: true }).catch(() => {})
@@ -64,4 +76,22 @@ export async function writeTextAtomic(path: string, text: string, mode?: number)
   }
   const info = await stat(path)
   return { size: info.size, modifiedAt: info.mtimeMs }
+}
+
+const edits = new Map<string, Promise<void>>()
+
+/** Keep version validation and publication in one critical section per file. */
+export async function withFileEdit<T>(path: string, edit: () => Promise<T>): Promise<T> {
+  const key = await realpath(path).catch(() => resolve(path))
+  const previous = edits.get(key)
+  let release!: () => void
+  const done = new Promise<void>(resolve => { release = resolve })
+  edits.set(key, done)
+  try {
+    await previous
+    return await edit()
+  } finally {
+    release()
+    if (edits.get(key) === done) edits.delete(key)
+  }
 }

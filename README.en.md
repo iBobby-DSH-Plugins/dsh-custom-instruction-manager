@@ -18,7 +18,7 @@ In DSH Desktop, open Plugins → Add plugin → Git repository and paste this UR
 https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager.git
 ```
 
-Open Plugins → My Plugins → Instructions & Skills → Settings to edit preferences directly. Use DSH’s plugin controls to enable or disable the plugin.
+Open Plugins → My Plugins → Instructions & Skills → Settings to edit preferences directly. Use DSH’s plugin controls to enable or disable the plugin. When two editors on the same host save the same instruction or skill, the first save wins. Review the conflict before overwriting it with the other draft.
 
 Open Other Plugins in the sidebar and select instructions, skills or MCP. Keep a single installation to avoid duplicate registration with upstream `dsh-skill-hub`.
 

@@ -14,6 +14,8 @@
 import { isSkillName } from '@deepseek-ai/dsh-skill'
 import { MAX_EDIT_BODY_BYTES, SKILL_HUB_API, type EditConflictResponse, type SkillContentResponse } from '../protocol.ts'
 import { editableSkillFile, parseFrontmatter, readFileSnapshot, replaceSkillBody, writeTextAtomic } from '../skillfs.ts'
+import { withFileEdit, type FileSnapshot } from '../skillfs/write.ts'
+import { StaleContentError } from '../instructions.ts'
 import { findSkill } from './catalog.ts'
 import { homeOf, readNumber, readString, writeError, writeFileFailure, writeJson, type RouteSpec, type SkillHubRouteDeps } from './helpers.ts'
 
@@ -44,45 +46,44 @@ export function editRoutes(deps: SkillHubRouteDeps): RouteSpec[] {
           writeError(res, 409, 'skill "' + name + '" is managed by provider "' + skill.provider + '"; only skill files under a user or project root can be edited')
           return
         }
-        const snapshot = await readFileSnapshot(path)
-        if (snapshot === undefined) { writeError(res, 409, 'skill file is missing on disk: ' + path); return }
-        const expectedMtime = readNumber(body, 'expectedMtime')
-        const expectedSize = readNumber(body, 'expectedSize')
-        if (expectedMtime !== undefined && expectedSize !== undefined
-          && (expectedMtime !== snapshot.modifiedAt || expectedSize !== snapshot.size)) {
-          // 正文仍按详情页的语义给：frontmatter 之后的 trim 段。frontmatter 坏了
-          // 就只回状态，客户端重新打开详情会看到真正的解析报错。
-          const parsed = parseFrontmatter(snapshot.text)
-          writeJson(res, 409, {
-            error: 'file changed on disk since it was loaded',
-            code: 'stale',
-            latest: {
+        return withFileEdit(path, async () => {
+          const snapshot = await readFileSnapshot(path)
+          if (snapshot === undefined) { writeError(res, 409, 'skill file is missing on disk: ' + path); return }
+          const expectedMtime = readNumber(body, 'expectedMtime')
+          const expectedSize = readNumber(body, 'expectedSize')
+          const conflict = (latest: FileSnapshot) => {
+            const parsed = parseFrontmatter(latest.text)
+            return new StaleContentError('file changed on disk since it was loaded', {
               content: 'error' in parsed ? '' : parsed.value.content,
-              modifiedAt: snapshot.modifiedAt,
-              size: snapshot.size,
-            },
-          } satisfies EditConflictResponse)
-          return
-        }
-        const replaced = replaceSkillBody(snapshot.text, content)
-        if ('error' in replaced) { writeError(res, 409, replaced.error); return }
-        let written: { size: number; modifiedAt: number }
-        try {
-          written = await writeTextAtomic(path, replaced.text, snapshot.mode)
-        } catch (error) {
-          if (writeFileFailure(res, error, path)) return
-          throw error
-        }
-        // 注册表缓存里还是旧正文：下一次 /catalog、/skill 必须读新的。
-        deps.invalidate?.()
-        writeJson(res, 200, {
-          ok: true,
-          name,
-          path,
-          content: replaced.body,
-          modifiedAt: written.modifiedAt,
-          size: written.size,
-        } satisfies SkillContentResponse)
+              modifiedAt: latest.modifiedAt, size: latest.size,
+            })
+          }
+          const stale = (error: StaleContentError) => {
+            writeJson(res, 409, { error: error.message, code: 'stale', latest: error.latest } satisfies EditConflictResponse)
+          }
+          if (expectedMtime !== undefined && expectedSize !== undefined
+            && (expectedMtime !== snapshot.modifiedAt || expectedSize !== snapshot.size)) return stale(conflict(snapshot))
+          const replaced = replaceSkillBody(snapshot.text, content)
+          if ('error' in replaced) { writeError(res, 409, replaced.error); return }
+          let written: { size: number; modifiedAt: number }
+          try {
+            written = await writeTextAtomic(path, replaced.text, snapshot.mode, { before: snapshot, conflict })
+          } catch (error) {
+            if (error instanceof StaleContentError) return stale(error)
+            if (writeFileFailure(res, error, path)) return
+            throw error
+          }
+          // 注册表缓存里还是旧正文：下一次 /catalog、/skill 必须读新的。
+          deps.invalidate?.()
+          writeJson(res, 200, {
+            ok: true,
+            name,
+            path,
+            content: replaced.body,
+            modifiedAt: written.modifiedAt,
+            size: written.size,
+          } satisfies SkillContentResponse)
+        })
       },
     },
   ]

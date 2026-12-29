@@ -12,7 +12,7 @@
  */
 
 import { execFile } from 'node:child_process'
-import { access, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { access, mkdir, rename, rm, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { promisify } from 'node:util'
@@ -20,6 +20,7 @@ import { dump } from 'js-yaml'
 import { isSkillName } from '@deepseek-ai/dsh-skill'
 import { parseFrontmatter, repairFrontmatterFileText, setInvocationInText, type InvocationPolicy } from './skillfs/frontmatter.ts'
 import { editableSkillFile, rootOfPath, rootPath } from './skillfs/paths.ts'
+import { withFileEdit, writeTextAtomic, readFileSnapshot } from './skillfs/write.ts'
 import { dshHome } from './store.ts'
 import type { TrashEntry, WritableRoot } from './protocol.ts'
 
@@ -222,22 +223,18 @@ export async function clearTrash(entry: TrashEntry, home = dshHome()): Promise<s
 export async function fixDiagnosticFile(path: string, home = dshHome()): Promise<string> {
   const root = rootOfPath(path, home)
   if (root === undefined) throw new TypeError('not a hub writable skill path: ' + path)
-  const text = await readFile(path, 'utf8')
-  const repairedText = repairFrontmatterFileText(text)
-  if (repairedText === null) throw new TypeError('diagnostic is not auto-fixable: ' + path)
-  // Validate the repaired text parses as a legal skill (prevents writing a still-broken file).
-  const parsed = parseFrontmatter(repairedText)
-  if ('error' in parsed) throw new TypeError('repaired frontmatter still invalid: ' + parsed.error)
-  const tmp = path + '.tmp'
-  await writeFile(tmp, repairedText, 'utf8')
-  try {
-    await rename(tmp, path)
-  } catch (error) {
-    // Never leave a stray temp file behind when the rename is what failed.
-    await rm(tmp, { force: true }).catch(() => {})
-    throw error
-  }
-  return path
+  return withFileEdit(path, async () => {
+    const before = await readFileSnapshot(path)
+    if (!before) throw new Error('Cannot read skill file')
+    const text = before.text
+    const repairedText = repairFrontmatterFileText(text)
+    if (repairedText === null) throw new TypeError('diagnostic is not auto-fixable: ' + path)
+    // Validate the repaired text parses as a legal skill (prevents writing a still-broken file).
+    const parsed = parseFrontmatter(repairedText)
+    if ('error' in parsed) throw new TypeError('repaired frontmatter still invalid: ' + parsed.error)
+    await writeTextAtomic(path, repairedText, before.mode, { before, conflict: () => new Error('Skill changed during edit') })
+    return path
+  })
 }
 
 /**
@@ -253,17 +250,14 @@ export async function fixDiagnosticFile(path: string, home = dshHome()): Promise
  */
 export async function setInvocationPolicy(path: string, policy: InvocationPolicy, home = dshHome()): Promise<string> {
   if (!editableSkillFile(path, home)) throw new TypeError('not an editable skill file: ' + path)
-  const text = await readFile(path, 'utf8')
-  const patched = setInvocationInText(text, policy)
-  if ('error' in patched) throw new TypeError('cannot rewrite invocation policy: ' + patched.error)
-  if (patched.text === text) return path
-  const tmp = path + '.tmp'
-  await writeFile(tmp, patched.text, 'utf8')
-  try {
-    await rename(tmp, path)
-  } catch (error) {
-    await rm(tmp, { force: true }).catch(() => {})
-    throw error
-  }
-  return path
+  return withFileEdit(path, async () => {
+    const before = await readFileSnapshot(path)
+    if (!before) throw new Error('Cannot read skill file')
+    const text = before.text
+    const patched = setInvocationInText(text, policy)
+    if ('error' in patched) throw new TypeError('cannot rewrite invocation policy: ' + patched.error)
+    if (patched.text === text) return path
+    await writeTextAtomic(path, patched.text, before.mode, { before, conflict: () => new Error('Skill changed during edit') })
+    return path
+  })
 }
