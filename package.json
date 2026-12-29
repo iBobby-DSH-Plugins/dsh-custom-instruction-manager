@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-hub",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "GUI manager for DeepSeek Harness AGENTS.md instructions and the full skill catalog: edit instruction files, inspect skills, install from the market, and count tokens.",
   "icon": "./icon.svg",
   "type": "module",
