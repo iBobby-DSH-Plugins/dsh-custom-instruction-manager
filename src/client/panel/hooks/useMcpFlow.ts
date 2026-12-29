@@ -140,9 +140,8 @@ export function useMcpFlow(api: SkillHubApi): McpFlow {
       const response = await api.toggleMcp(entryId, enabled)
       if (run !== generation.current) return
       setData(response.mcp)
-      if (response.application === 'applied') {
-        setNotice({ kind: 'ok', key: 'mcp.toggleApplied' })
-      } else if (response.application === 'restart-required') {
+      if (response.application === 'applied') return
+      if (response.application === 'restart-required') {
         setNotice({ kind: 'warn', key: 'mcp.toggleRestart', values: { reason: restartText(response.restartReason) } })
       } else if (response.application === 'overridden') {
         setNotice({ kind: 'warn', key: 'mcp.toggleOverridden' })
@@ -183,9 +182,8 @@ export function useMcpFlow(api: SkillHubApi): McpFlow {
       if (run !== generation.current) return
       setData(response.mcp)
       setEditor(null)
-      if (response.application === 'applied') {
-        setNotice({ kind: 'ok', key: 'mcp.saveApplied' })
-      } else if (response.application === 'restart-required') {
+      if (response.application === 'applied') return
+      if (response.application === 'restart-required') {
         setNotice({ kind: 'warn', key: 'mcp.saveRestart', values: { reason: restartText(response.restartReason) } })
       } else {
         setNotice({ kind: 'error', key: 'mcp.saveFailed', values: { error: response.application } })

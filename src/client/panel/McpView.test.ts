@@ -159,6 +159,7 @@ describe('MCP page', () => {
     const failed = render({ data: { ...data, warnings: ['pluginManager service is absent: MCP servers are listed from the Loader only and cannot be toggled'], canManage: false }, notice: { kind: 'warn', key: 'mcp.toggleRestart', values: { reason: 'no-hmr' } } })
     expect(failed).toContain('pluginManager service is absent')
     expect(failed).toContain('需要重启 dsh 才生效（no-hmr）')
+    expect(failed).not.toContain('已保存')
     expect(failed).toContain('只能查看，不能开关')
 
     const error = render({ error: 'boom' })

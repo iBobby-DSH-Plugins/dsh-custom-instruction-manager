@@ -1,92 +1,37 @@
-/**
- * Shared chrome for the plugin settings card, aligned with the official
- * dsh-client-ui-settings-plugins PluginCard design language: the same tokens,
- * disclosure header, field rhythm, and copy. Renders nothing while the
- * namespace is unavailable — a deployment that does not compose the owning
- * plugin should show no trace of it.
- */
-
-import { useState, type ReactElement } from 'react'
-import { IconChevronDownOutline14 } from './icons.tsx'
+import type { ReactElement } from 'react'
 import type { HubKey } from './locales.ts'
 import type { CardShell } from './settings-form.ts'
 import { HEX_COLOR_RE } from '../protocol.ts'
 import css from './settings-card.module.css'
 
-/** Card-level chrome props. */
-export interface PluginSettingsCardProps {
-  /** Locale translator for the owning plugin's namespace (its own key domain). */
+interface PluginSettingsCardProps {
   t: (key: HubKey) => string
-  /** Locale key of the card title. */
-  titleKey: HubKey
-  /** Locale key of the card description. */
-  descriptionKey: HubKey
-  /** 插件自身版本（可选）：显示在标题旁的小徽标；缺省不渲染。 */
-  version?: string
-  /** The form shell state. */
   state: CardShell
   onSave: () => void
   onDiscard: () => void
   children?: ReactElement | ReactElement[]
 }
 
-/**
- * Render one plugin settings card.
- * @param props - the plugin's copy keys, its form state, and its controls.
- * @returns the card, or nothing while the namespace is still loading.
- */
-export function PluginSettingsCard(props: PluginSettingsCardProps): ReactElement | null {
-  const [open, setOpen] = useState(false)
-  const { state } = props
+/** The host already supplies the plugin title, version and lifecycle controls. */
+export function PluginSettingsCard({ state, t, children, onSave, onDiscard }: PluginSettingsCardProps): ReactElement | null {
   if (!state.available) return null
-  const title = props.t(props.titleKey)
-  const blocked = !state.dirty || state.invalid || state.saving
-
-  const header = (
-    <button
-      type='button'
-      className={css.header}
-      aria-expanded={open}
-      aria-label={props.t(open ? 'settings.collapse' : 'settings.expand') + ': ' + title}
-      onClick={() => { setOpen(!open) }}
-    >
-      <span className={css.headText}>
-        <span className={css.name}>{title}{props.version !== undefined ? <span className={css.versionTag}>v{props.version}</span> : null}</span>
-        <span className={css.description}>{props.t(props.descriptionKey)}</span>
-      </span>
-      {state.dirty ? <span className={css.pending}>{props.t('settings.unsaved')}</span> : null}
-      <IconChevronDownOutline14 className={open ? css.chevronOpen : css.chevron} />
-    </button>
-  )
-
-  if (!state.exposed) {
-    return (
-      <li className={css.card + (open ? ' ' + css.cardOpen : '')}>
-        {header}
-        {open ? <div className={css.body}><p className={css.notExposed} role='status'>{props.t('settings.notExposed')}</p></div> : null}
-      </li>
-    )
-  }
-
+  if (!state.exposed) return <p className={css.notExposed} role='status'>{t('settings.notExposed')}</p>
+  const blocked = !state.writable || !state.dirty || state.invalid || state.saving
   return (
-    <li className={css.card + (open ? ' ' + css.cardOpen : '')}>
-      {header}
-      {open ? (
-        <div className={css.body}>
-          {!state.writable ? <p className={css.readOnly} role='status'>{props.t('settings.readOnly')}</p> : null}
-          {props.children}
-          <div className={css.footer}>
-            {state.failed ? <p className={css.failed} role='status'>{props.t('settings.saveFailed')}</p> : null}
-            <button type='button' className={css.discard} disabled={!state.dirty || state.saving} onClick={props.onDiscard}>
-              {props.t('settings.discard')}
-            </button>
-            <button type='button' className={css.save} disabled={blocked} onClick={props.onSave}>
-              {props.t(!state.saving ? 'settings.save' : 'settings.saving')}
-            </button>
-          </div>
-        </div>
-      ) : null}
-    </li>
+    <section className={css.body} aria-label={t('settings.title')}>
+      {!state.writable ? <p className={css.readOnly} role='status'>{t('settings.readOnly')}</p> : null}
+      {children}
+      <div className={css.footer}>
+        {state.dirty ? <span className={css.pending}>{t('settings.unsaved')}</span> : null}
+        {state.failed ? <p className={css.failed} role='alert'>{t('settings.saveFailed')}</p> : null}
+        <button type='button' className={css.discard} disabled={!state.dirty || state.saving} onClick={onDiscard}>
+          {t('settings.discard')}
+        </button>
+        <button type='button' className={css.save} disabled={blocked} onClick={onSave}>
+          {t(state.saving ? 'settings.saving' : 'settings.save')}
+        </button>
+      </div>
+    </section>
   )
 }
 
@@ -139,7 +84,7 @@ export function FieldShell(props: FieldShellProps): ReactElement {
 }
 
 /**
- * A compact sliding switch for the card's master enable/disable control.
+ * A compact sliding switch for a display preference.
  * An empty text value means the field inherits its default; the switch still
  * reflects the effective default and becomes an explicit override on click.
  */

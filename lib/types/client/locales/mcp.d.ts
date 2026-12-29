@@ -41,9 +41,8 @@ export declare const zhMcp: {
     readonly 'mcp.toolParams': "参数：{params}";
     readonly 'mcp.orphan': "未归属的工具（{count}）";
     readonly 'mcp.orphanHint': "这些工具以 mcp__ 开头，但归属不到本页列出的服务器：常见原因是它来自 agent preset 里的服务器，或名字被截断/改写过。";
-    readonly 'mcp.toggleApplied': "已生效。";
-    readonly 'mcp.toggleRestart': "已保存，需要重启 dsh 才生效（{reason}）。";
-    readonly 'mcp.toggleOverridden': "已保存，但被更高优先级的配置覆盖，当前状态没有变化。";
+    readonly 'mcp.toggleRestart': "需要重启 dsh 才生效（{reason}）。";
+    readonly 'mcp.toggleOverridden': "被更高优先级的配置覆盖，当前状态没有变化。";
     readonly 'mcp.toggleFailed': "开关失败：{error}";
     readonly 'mcp.yes': "是";
     readonly 'mcp.no': "否";
@@ -84,10 +83,9 @@ export declare const zhMcp: {
     readonly 'mcp.field.invalid': "格式不正确";
     readonly 'mcp.field.duplicate': "已经有同名的服务器";
     readonly 'mcp.field.range': "必须是正整数";
-    readonly 'mcp.saveApplied': "已保存并生效。";
     readonly 'mcp.removeApplied': "已删除并生效。";
     readonly 'mcp.removeRestart': "已删除，重启 dsh 后生效（{reason}）。";
-    readonly 'mcp.saveRestart': "已保存，需要重启 dsh 才生效（{reason}）。";
+    readonly 'mcp.saveRestart': "需要重启 dsh 才生效（{reason}）。";
     readonly 'mcp.saveFailed': "保存失败：{error}";
     readonly 'mcp.removeFailed': "删除失败：{error}";
     readonly 'mcp.deleteConfirmTitle': "删除 MCP 服务器";
@@ -137,9 +135,8 @@ export declare const enMcp: {
     readonly 'mcp.toolParams': "Params: {params}";
     readonly 'mcp.orphan': "Unattributed tools ({count})";
     readonly 'mcp.orphanHint': "These tools start with mcp__ but own no server listed here — usually because they belong to a server inside an agent preset, or their names were truncated or rewritten.";
-    readonly 'mcp.toggleApplied': "Applied.";
-    readonly 'mcp.toggleRestart': "Saved; restart dsh to apply it ({reason}).";
-    readonly 'mcp.toggleOverridden': "Saved, but a higher-priority setting overrides it; nothing changed at runtime.";
+    readonly 'mcp.toggleRestart': "Restart dsh to apply it ({reason}).";
+    readonly 'mcp.toggleOverridden': "A higher-priority setting overrides this change. The runtime is unchanged.";
     readonly 'mcp.toggleFailed': "Toggle failed: {error}";
     readonly 'mcp.yes': "Yes";
     readonly 'mcp.no': "No";
@@ -180,10 +177,9 @@ export declare const enMcp: {
     readonly 'mcp.field.invalid': "Invalid";
     readonly 'mcp.field.duplicate': "A server with this name already exists";
     readonly 'mcp.field.range': "Must be a positive integer";
-    readonly 'mcp.saveApplied': "Saved and applied.";
     readonly 'mcp.removeApplied': "Removed and applied.";
     readonly 'mcp.removeRestart': "Removed; restart dsh to apply it ({reason}).";
-    readonly 'mcp.saveRestart': "Saved; restart dsh to apply it ({reason}).";
+    readonly 'mcp.saveRestart': "Restart dsh to apply it ({reason}).";
     readonly 'mcp.saveFailed': "Save failed: {error}";
     readonly 'mcp.removeFailed': "Delete failed: {error}";
     readonly 'mcp.deleteConfirmTitle': "Delete MCP server";

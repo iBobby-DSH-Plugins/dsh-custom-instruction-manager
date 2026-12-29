@@ -1,9 +1,6 @@
 /** 设置卡。从 locales.ts 按前缀拆出，键集合不变。 */
 export declare const zhSettings: {
     readonly 'settings.title': "指令与技能管理";
-    readonly 'settings.description': "管理 AGENTS.md 指令文件与本地技能目录：浏览、编辑、来源同步与新建。";
-    readonly 'settings.enabled': "启用插件";
-    readonly 'settings.enabledHint': "关闭后本插件的路由与入口全部下线。";
     readonly 'settings.dotModelColor': "模型可调圆点颜色";
     readonly 'settings.dotModelColorHint': "技能行/聊天 / 菜单中「模型可调」蓝色圆点的颜色（#rrggbb）。";
     readonly 'settings.dotUserColor': "用户可调圆点颜色";
@@ -31,8 +28,6 @@ export declare const zhSettings: {
     readonly 'settings.saveFailed': "本部署没有接受这些值，已保留供你修改。";
     readonly 'settings.readOnly': "本部署的设置为只读。";
     readonly 'settings.notExposed': "本部署没有挂载该设置命名空间。";
-    readonly 'settings.collapse': "收起设置";
-    readonly 'settings.expand': "展开设置";
 };
 export declare const enSettings: Record<keyof typeof zhSettings, string>;
 //# sourceMappingURL=settings.d.ts.map

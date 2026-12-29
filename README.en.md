@@ -18,13 +18,15 @@ In DSH Desktop, open Plugins → Add plugin → Git repository and paste this UR
 https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager.git
 ```
 
+Open Plugins → My Plugins → Instructions & Skills → Settings to edit preferences directly. Use DSH’s plugin controls to enable or disable the plugin.
+
 Open Other Plugins in the sidebar and select instructions, skills or MCP. Keep a single installation to avoid duplicate registration with upstream `dsh-skill-hub`.
 
 ## Manage local skills
 
 - Open a skill to review its instructions, source and discovery issues, then edit or toggle it.
 - Use Market → Scan → Import to add skills. Check the source and contents before importing.
-- Editing instruction files changes local files. The MCP page manages server configuration.
+- Editing instruction files changes local files. The MCP page applies server settings without a success message.
 
 [Guide and troubleshooting](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/docs/guide.md) · [Development](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/CONTRIBUTING.md)
 

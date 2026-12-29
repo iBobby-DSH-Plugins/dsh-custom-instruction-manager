@@ -1,35 +1,15 @@
-/**
- * Shared chrome for the plugin settings card, aligned with the official
- * dsh-client-ui-settings-plugins PluginCard design language: the same tokens,
- * disclosure header, field rhythm, and copy. Renders nothing while the
- * namespace is unavailable — a deployment that does not compose the owning
- * plugin should show no trace of it.
- */
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import type { HubKey } from './locales.ts';
 import type { CardShell } from './settings-form.ts';
-/** Card-level chrome props. */
-export interface PluginSettingsCardProps {
-    /** Locale translator for the owning plugin's namespace (its own key domain). */
+interface PluginSettingsCardProps {
     t: (key: HubKey) => string;
-    /** Locale key of the card title. */
-    titleKey: HubKey;
-    /** Locale key of the card description. */
-    descriptionKey: HubKey;
-    /** 插件自身版本（可选）：显示在标题旁的小徽标；缺省不渲染。 */
-    version?: string;
-    /** The form shell state. */
     state: CardShell;
     onSave: () => void;
     onDiscard: () => void;
     children?: ReactElement | ReactElement[];
 }
-/**
- * Render one plugin settings card.
- * @param props - the plugin's copy keys, its form state, and its controls.
- * @returns the card, or nothing while the namespace is still loading.
- */
-export declare function PluginSettingsCard(props: PluginSettingsCardProps): ReactElement | null;
+/** The host already supplies the plugin title, version and lifecycle controls. */
+export declare function PluginSettingsCard({ state, t, children, onSave, onDiscard }: PluginSettingsCardProps): ReactElement | null;
 /** Fields every staged control shares: copy, draft text, override state and actions. */
 export interface FieldBaseProps {
     label: string;
@@ -60,7 +40,7 @@ export interface FieldShellProps {
  */
 export declare function FieldShell(props: FieldShellProps): ReactElement;
 /**
- * A compact sliding switch for the card's master enable/disable control.
+ * A compact sliding switch for a display preference.
  * An empty text value means the field inherits its default; the switch still
  * reflects the effective default and becomes an explicit override on click.
  */
@@ -93,4 +73,5 @@ export interface NumberFieldProps extends FieldBaseProps {
     invalid?: boolean;
 }
 export declare function NumberField(props: NumberFieldProps): ReactElement;
+export {};
 //# sourceMappingURL=settings-card.d.ts.map

@@ -213,7 +213,7 @@ export function apply(ctx: Context, config?: Config): void {
   // group is kept under one disposer: re-registering first tears the old
   // one down so duplicate-name registrations never throw. The route family
   // (including the config route) stays mounted even with the master switch
-  // off so the settings card can always read and re-enable the hub; the
+  // off for compatibility with existing profile overrides. The
   // business routes answer 503 while disabled.
   /**
    * Whether this plugin's fiber is still mounted.

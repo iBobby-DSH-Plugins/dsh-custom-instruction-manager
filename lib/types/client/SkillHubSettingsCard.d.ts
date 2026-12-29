@@ -1,19 +1,18 @@
 /**
  * The dsh-skill-hub plugin settings card: bridges the hub's settings
  * namespace (bound through the official settings transport) onto the
- * family-style staged card form (enabled master switch + display knobs).
+ * staged display and statistics form.
  * Registered into `plugins.bundle.config` under the bundle's package name, so
  * the Plugins manager renders it on dsh-skill-hub's own page. That slot is
  * dispatched with `view: 'page'` only, so the card always renders its full
  * form (no `summary` one-liner variant).
  */
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import type { SnapshotStore } from '@deepseek-ai/dsh-client-store';
 import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots';
 import { type CardShell, type FieldState, type FormScope } from './settings-form.ts';
 /** The card's projected state. */
 export interface SkillHubSettingsState extends CardShell {
-    enabled: FieldState;
     dotModelColor: FieldState;
     dotUserColor: FieldState;
     showUseCount: FieldState;

@@ -16,9 +16,6 @@ export declare const zh: {
     readonly 'tokens.removing': "删除中…";
     readonly 'tokens.loadingModels': "读取模型列表…";
     readonly 'settings.title': "指令与技能管理";
-    readonly 'settings.description': "管理 AGENTS.md 指令文件与本地技能目录：浏览、编辑、来源同步与新建。";
-    readonly 'settings.enabled': "启用插件";
-    readonly 'settings.enabledHint': "关闭后本插件的路由与入口全部下线。";
     readonly 'settings.dotModelColor': "模型可调圆点颜色";
     readonly 'settings.dotModelColorHint': "技能行/聊天 / 菜单中「模型可调」蓝色圆点的颜色（#rrggbb）。";
     readonly 'settings.dotUserColor': "用户可调圆点颜色";
@@ -46,8 +43,6 @@ export declare const zh: {
     readonly 'settings.saveFailed': "本部署没有接受这些值，已保留供你修改。";
     readonly 'settings.readOnly': "本部署的设置为只读。";
     readonly 'settings.notExposed': "本部署没有挂载该设置命名空间。";
-    readonly 'settings.collapse': "收起设置";
-    readonly 'settings.expand': "展开设置";
     readonly 'detail.copyMention': "复制 $mention";
     readonly 'detail.copyPath': "复制路径";
     readonly 'detail.copied': "已复制";
@@ -147,9 +142,8 @@ export declare const zh: {
     readonly 'mcp.toolParams': "参数：{params}";
     readonly 'mcp.orphan': "未归属的工具（{count}）";
     readonly 'mcp.orphanHint': "这些工具以 mcp__ 开头，但归属不到本页列出的服务器：常见原因是它来自 agent preset 里的服务器，或名字被截断/改写过。";
-    readonly 'mcp.toggleApplied': "已生效。";
-    readonly 'mcp.toggleRestart': "已保存，需要重启 dsh 才生效（{reason}）。";
-    readonly 'mcp.toggleOverridden': "已保存，但被更高优先级的配置覆盖，当前状态没有变化。";
+    readonly 'mcp.toggleRestart': "需要重启 dsh 才生效（{reason}）。";
+    readonly 'mcp.toggleOverridden': "被更高优先级的配置覆盖，当前状态没有变化。";
     readonly 'mcp.toggleFailed': "开关失败：{error}";
     readonly 'mcp.yes': "是";
     readonly 'mcp.no': "否";
@@ -190,10 +184,9 @@ export declare const zh: {
     readonly 'mcp.field.invalid': "格式不正确";
     readonly 'mcp.field.duplicate': "已经有同名的服务器";
     readonly 'mcp.field.range': "必须是正整数";
-    readonly 'mcp.saveApplied': "已保存并生效。";
     readonly 'mcp.removeApplied': "已删除并生效。";
     readonly 'mcp.removeRestart': "已删除，重启 dsh 后生效（{reason}）。";
-    readonly 'mcp.saveRestart': "已保存，需要重启 dsh 才生效（{reason}）。";
+    readonly 'mcp.saveRestart': "需要重启 dsh 才生效（{reason}）。";
     readonly 'mcp.saveFailed': "保存失败：{error}";
     readonly 'mcp.removeFailed': "删除失败：{error}";
     readonly 'mcp.deleteConfirmTitle': "删除 MCP 服务器";

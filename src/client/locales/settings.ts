@@ -1,9 +1,6 @@
 /** 设置卡。从 locales.ts 按前缀拆出，键集合不变。 */
 export const zhSettings = {
   'settings.title': '指令与技能管理',
-  'settings.description': '管理 AGENTS.md 指令文件与本地技能目录：浏览、编辑、来源同步与新建。',
-  'settings.enabled': '启用插件',
-  'settings.enabledHint': '关闭后本插件的路由与入口全部下线。',
   'settings.dotModelColor': '模型可调圆点颜色',
   'settings.dotModelColorHint': '技能行/聊天 / 菜单中「模型可调」蓝色圆点的颜色（#rrggbb）。',
   'settings.dotUserColor': '用户可调圆点颜色',
@@ -31,15 +28,10 @@ export const zhSettings = {
   'settings.saveFailed': '本部署没有接受这些值，已保留供你修改。',
   'settings.readOnly': '本部署的设置为只读。',
   'settings.notExposed': '本部署没有挂载该设置命名空间。',
-  'settings.collapse': '收起设置',
-  'settings.expand': '展开设置',
 } as const
 
 export const enSettings: Record<keyof typeof zhSettings, string> = {
   'settings.title': 'Instructions & Skills',
-  'settings.description': 'Manage AGENTS.md instruction files and the local skill catalog: browse, edit, sync, and scaffold.',
-  'settings.enabled': 'Enable plugin',
-  'settings.enabledHint': 'Disables this plugin’s routes and entries.',
   'settings.dotModelColor': 'Model-invocable dot color',
   'settings.dotModelColorHint': 'Color of the blue "model-callable" dot in the skill panel and the chat / menu (#rrggbb).',
   'settings.dotUserColor': 'User-invocable dot color',
@@ -67,6 +59,4 @@ export const enSettings: Record<keyof typeof zhSettings, string> = {
   'settings.saveFailed': 'The deployment did not accept these values; they were left for you to correct.',
   'settings.readOnly': 'This deployment stores settings read-only.',
   'settings.notExposed': 'This deployment does not expose the settings namespace.',
-  'settings.collapse': 'Hide settings',
-  'settings.expand': 'Show settings',
 }

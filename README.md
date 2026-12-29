@@ -18,13 +18,15 @@
 https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager.git
 ```
 
+进入「插件 → 我的 → 指令与技能管理 → 设置」即可编辑选项。启停插件请使用 DSH 自带的开关。
+
 打开侧边栏的「其他插件」，选择指令、技能或 MCP 页面。请只安装一个版本，避免与上游 `dsh-skill-hub` 重复注册。
 
 ## 管理本地技能
 
 - 打开技能检查说明、来源与发现问题，再编辑或切换启用状态。
 - 从「市场 → 扫描 → 导入」添加技能。导入前检查来源与内容。
-- 修改指令文件会写回本地。MCP 页面管理当前服务配置。
+- 修改指令文件会写回本地。MCP 页面管理当前服务配置，修改生效后不显示成功提示。
 
 [使用与排错](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/docs/guide.zh.md) · [开发](https://github.com/iBobby-DSH-Plugins/dsh-custom-instruction-manager/blob/main/CONTRIBUTING.md)
 
